@@ -48,14 +48,6 @@
       overflow-x: hidden;
     }
 
-    /* شبكة خلفية تقنية خفيفة جداً في قسم الهيرو */
-    .tech-grid {
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-
     /* حركة ناعمة لظهور النوافذ والتنبيهات */
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(12px); }
@@ -72,154 +64,106 @@
       color: #FFFFFF;
       box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
     }
+
+    /* تأثيرات الإطارات الملونة لبطاقات B2B و B2C (تعمل بالـ hover والـ active/focus والكلاس النشط للهاتف) */
+    .audience-card {
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+    .audience-card-green:hover,
+    .audience-card-green:focus,
+    .audience-card-green:active,
+    .audience-card-green.is-active {
+      border-color: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14), 0 12px 30px rgba(16, 185, 129, 0.08);
+    }
+    .audience-card-orange:hover,
+    .audience-card-orange:focus,
+    .audience-card-orange:active,
+    .audience-card-orange.is-active {
+      border-color: #F97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14), 0 12px 30px rgba(249, 115, 22, 0.08);
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-green/20 selection:text-brand-slate">
+<!-- ... existing code ... -->
+  <!-- ==================== 2. القسم الافتتاحي (Hero Section مع خلفية فيديو نظيفة) ==================== -->
+  <section class="relative bg-brand-slate border-b border-slate-200/60 overflow-hidden min-h-[78vh] flex items-center">
+    <!-- خلفية الفيديو المخصصة -->
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 w-full h-full object-cover z-0"
+    >
+      <!-- ضعي رابط الفيديو الخاص بك هنا (مثلاً: hero-bg.mp4) -->
+      <source src="hero-bg.mp4" type="video/mp4" />
+    </video>
 
-  <!-- ==================== 1. شريط التنقل العلوي (Sticky Navbar) ==================== -->
-  <header class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
+    <!-- طبقة تعتيم خفيفة وناعمة لضمان وضوح النص فوق أي فيديو -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-b from-slate-950/75 via-slate-900/65 to-slate-950/80 backdrop-blur-[1px]"></div>
 
-        <!-- اليمين: شعار SahlaDeal -->
-        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-brand-slate flex items-center justify-center shadow-sm group-hover:bg-brand-green transition-colors duration-300">
-            <!-- شعار هندسي مينيماليست -->
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <span class="text-xl font-bold tracking-tight text-brand-slate">
-            Sahla<span class="text-brand-green">Deal</span>
-          </span>
-        </a>
-
-        <!-- الوسط: روابط التنقل (تختفي في الشاشات الصغيرة) -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="#about" class="hover:text-brand-slate transition-colors">عن المنصة</a>
-          <a href="#how-it-works" class="hover:text-brand-slate transition-colors">كيف تعمل</a>
-          <a href="#categories" class="hover:text-brand-slate transition-colors">الفئات</a>
-          <a href="#impact" class="hover:text-brand-slate transition-colors">الأثر</a>
-        </nav>
-
-        <!-- اليسار: أزرار المصادقة (تتغير ديناميكياً حسب حالة الدخول) -->
-        <div id="nav-auth-area" class="flex items-center gap-2.5 sm:gap-3">
-          <!-- سيتم تعبئتها عبر JavaScript -->
-        </div>
-
+    <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+      <!-- شارة تقنية علوية -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs sm:text-sm font-medium text-white/95 mb-6">
+        <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+        منصة ذكية لتقليل الهدر وربط المخزون
       </div>
-    </div>
-  </header>
 
-  <!-- ==================== 2. القسم الافتتاحي (Hero Section) ==================== -->
-  <section class="relative tech-grid border-b border-slate-200/60 overflow-hidden">
-    <!-- إضاءة خلفية ناعمة جداً -->
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-green/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-brand-orange/5 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- العنوان الرئيسي -->
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-white leading-[1.25] tracking-tight">
+        حوّل المنتجات القريبة من انتهاء الصلاحية إلى
+        <span class="text-brand-green">قيمة حقيقية</span>
+        وعروض شفافة
+      </h1>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <!-- وصف مختصر -->
+      <p class="text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl mx-auto mt-6">
+        تربط <strong class="font-semibold text-white">SahlaDeal</strong> التجار والموزعين والمؤسسات (B2B) بالمستهلكين والأفراد (B2C) لتصريف المخزون بأسعار مخفضة مع وضوح تام لتاريخ الصلاحية والكمية المتاحة.
+      </p>
 
-        <!-- العمود الأيمن: النص والأزرار -->
-        <div class="lg:col-span-6 space-y-6 text-right">
-          <!-- شارة تقنية علوية -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-medium text-slate-700">
-            <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
-            منصة ذكية لتقليل الهدر وربط المخزون
-          </div>
+      <!-- الزران الرئيسيان (التسجيل + انتقل للخدمات) -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 mt-9">
+        <!-- زر 1: التسجيل / إنشاء حساب -->
+        <button
+          type="button"
+          onclick="openAuthModal('signup')"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-brand-green hover:bg-brand-green-dark text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-green/25 transition-all duration-200 active:scale-[0.98]"
+        >
+          <span>التسجيل / إنشاء حساب</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/>
+            <line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+        </button>
 
-          <!-- العنوان الرئيسي -->
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-slate leading-[1.25] tracking-tight">
-            حوّل المنتجات القريبة من انتهاء الصلاحية إلى
-            <span class="text-brand-green">قيمة حقيقية</span>
-            وعروض شفافة
-          </h1>
+        <!-- زر 2: انتقل للخدمات (يتحقق من تسجيل الدخول) -->
+        <button
+          type="button"
+          onclick="goToServices()"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold text-sm sm:text-base transition-all duration-200 active:scale-[0.98]"
+        >
+          <span>انتقل للخدمات</span>
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
 
-          <!-- وصف مختصر (سطرين) -->
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-            تربط <strong class="font-semibold text-brand-slate">SahlaDeal</strong> التجار والموزعين والمؤسسات (B2B) بالمستهلكين والأفراد (B2C) لتصريف المخزون بأسعار مخفضة مع وضوح تام لتاريخ الصلاحية والكمية المتاحة.
-          </p>
-
-          <!-- الزران الرئيسيان (التسجيل + انتقل للخدمات) -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-            <!-- زر 1: التسجيل / إنشاء حساب -->
-            <button
-              type="button"
-              onclick="openAuthModal('signup')"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-green hover:bg-brand-green-dark text-white font-semibold text-sm sm:text-base shadow-sm transition-all duration-200 active:scale-[0.99]"
-            >
-              <span>التسجيل / إنشاء حساب</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <line x1="19" y1="8" x2="19" y2="14"/>
-                <line x1="22" y1="11" x2="16" y2="11"/>
-              </svg>
-            </button>
-
-            <!-- زر 2: انتقل للخدمات (يتحقق من تسجيل الدخول) -->
-            <button
-              type="button"
-              onclick="goToServices()"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-brand-slate border border-slate-300 font-semibold text-sm sm:text-base transition-all duration-200 active:scale-[0.99]"
-            >
-              <span>انتقل للخدمات</span>
-              <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14"/>
-                <path d="m12 5 7 7-7 7"/>
-              </svg>
-            </button>
-          </div>
-
-          <!-- مؤشر ثقة مصغّر -->
-          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
-            <div class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-brand-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>شفافية تامة للصلاحية</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>منع بيع المنتجات المنتهية</span>
-            </div>
-          </div>
+      <!-- مؤشر ثقة مصغّر -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-brand-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>شفافية تامة للصلاحية</span>
         </div>
-
-        <!-- العمود الأيسر: مساحة الصورة المخصصة للمطورة -->
-        <div class="lg:col-span-6">
-          <div id="hero-image-container" class="relative mx-auto max-w-lg lg:max-w-none">
-
-            <!-- الإطار الخارجي للصورة -->
-            <div class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-card">
-              <!--
-                ================================================================
-                ملاحظة للمطورة: لإضافة صورتك الخاصة في الـ Hero Section،
-                استبدلي الرابط في الخاصية src="" بالمسار الخاص بصورتك (مثلاً: hero-image.jpg)
-                ================================================================
-              -->
-              <img
-                src="https://placehold.co/900x675/f1f5f9/475569?text=ضع+صورتك+هنا+(hero-image.jpg)"
-                alt="واجهة منصة SahlaDeal"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/900x675/f1f5f9/475569?text=SahlaDeal+Preview'"
-              />
-            </div>
-
-            <!-- بطاقة UI عائمة لعرض نموذج تخفيض (تضفي طابعاً تقنياً حديثاً) -->
-            <div class="hidden sm:flex items-center gap-3.5 absolute -bottom-5 right-6 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3.5 shadow-card">
-              <div class="w-11 h-11 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange font-bold text-sm">
-                -30%
-              </div>
-              <div class="text-right">
-                <p class="text-xs font-semibold text-brand-slate">عرض نشط • زيت غذائي</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">الصلاحية المتبقية: <span class="text-brand-orange font-medium">12 يوماً</span> | الكمية: 24</p>
-              </div>
-            </div>
-
-          </div>
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>منع بيع المنتجات المنتهية</span>
         </div>
-
       </div>
     </div>
   </section>
@@ -236,508 +180,215 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
       <!-- بطاقة B2B: التجار والمهنيون -->
-      <div class="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-9 shadow-soft hover:border-brand-green/50 transition-colors">
+      <div
+        tabindex="0"
+        onclick="activateAudienceCard(this)"
+        class="audience-card audience-card-green cursor-pointer outline-none bg-white border-2 border-slate-200/80 rounded-3xl p-7 sm:p-9 shadow-soft"
+      >
         <div class="w-12 h-12 rounded-2xl bg-brand-green/10 text-brand-green flex items-center justify-center mb-6">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </div>
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-xl font-bold text-brand-slate">التجار والمؤسسات</h3>
-          <span class="px-2.5 py-1 rounded-full bg-brand-green/10 text-brand-green-dark text-xs font-semibold">B2B</span>
-        </div>
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
-          للمحلات التجارية، المتاجر الكبرى، الصيدليات، تجار الجملة والموزعين الذين يسعون لتقليل خسائر المخزون واسترجاع السيولة.
-        </p>
-        <ul class="space-y-2.5 text-sm text-slate-700">
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> متابعة تواريخ الصلاحية والكميات في المخزون</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> إنشاء عروض تخفيض موجهة حسب قطاع النشاط</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span> تسريع دوران السلع وتقليل تكاليف التخزين</li>
+<!-- ... existing code ... -->
         </ul>
       </div>
 
       <!-- بطاقة B2C: المستهلكون والأفراد -->
-      <div class="bg-white border border-slate-200/80 rounded-3xl p-7 sm:p-9 shadow-soft hover:border-brand-orange/50 transition-colors">
+      <div
+        tabindex="0"
+        onclick="activateAudienceCard(this)"
+        class="audience-card audience-card-orange cursor-pointer outline-none bg-white border-2 border-slate-200/80 rounded-3xl p-7 sm:p-9 shadow-soft"
+      >
         <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-6">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-        </div>
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-xl font-bold text-brand-slate">المستهلكون والأفراد</h3>
-          <span class="px-2.5 py-1 rounded-full bg-brand-orange/10 text-brand-orange-dark text-xs font-semibold">B2C</span>
-        </div>
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
-          للأفراد والعائلات الباحثين عن منتجات عالية الجودة بأسعار مخفضة مع الاطلاع المسبق والواضح على تاريخ انتهاء الصلاحية.
-        </p>
-        <ul class="space-y-2.5 text-sm text-slate-700">
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span> تصفح العروض حسب الفئة أو الموقع الجغرافي</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span> مقارنة السعر الأصلي والسعر المخفض ونسبة الخصم</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span> حجز المنتجات وتتبع الطلبات بسهولة</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. قسم «كيف تعمل المنصة؟» ==================== -->
+<!-- ... existing code ... -->
+  <!-- ==================== 4. قسم «كيف تعمل المنصة؟» (مراحل Timeline احترافية) ==================== -->
   <section id="how-it-works" class="bg-white border-y border-slate-200/70 py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
         <span class="text-xs font-semibold uppercase tracking-wider text-brand-green">سير عمل مبسّط</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-brand-slate mt-2">كيف تعمل المنصة؟</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">أربع مراحل واضحة ومنظمة تربط المخزون مباشرة بالمشتري.</p>
       </div>
 
-      <!-- خطوات أفقية (Timeline) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="relative p-6 rounded-2xl bg-brand-bg border border-slate-200/80">
-          <div class="w-9 h-9 rounded-xl bg-brand-slate text-white font-bold text-sm flex items-center justify-center mb-4">01</div>
-          <h3 class="font-bold text-brand-slate mb-2">إنشاء الحساب</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">يختار المستخدم نوع حسابه (مشتري أو تاجر مع تحديد قطاع منتجاته) ويُتم التسجيل.</p>
-        </div>
+      <!-- Timeline Container: عمودي في الهاتف وأفقي في اللابتوب -->
+      <div class="relative">
+        <!-- خط واصل أفقي (يظهر في الشاشات الكبيرة) -->
+        <div class="hidden lg:block absolute top-8 right-12 left-12 h-0.5 bg-gradient-to-l from-brand-green/40 via-slate-200 to-brand-green/40"></div>
 
-        <div class="relative p-6 rounded-2xl bg-brand-bg border border-slate-200/80">
-          <div class="w-9 h-9 rounded-xl bg-brand-slate text-white font-bold text-sm flex items-center justify-center mb-4">02</div>
-          <h3 class="font-bold text-brand-slate mb-2">إضافة المخزون والعروض</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">يضيف التاجر المنتجات القريبة من الانتهاء مع تحديد الكمية، السعر المخفض وتاريخ الصلاحية.</p>
-        </div>
+        <!-- خط واصل عمودي (يظهر في الهاتف) -->
+        <div class="lg:hidden absolute top-4 bottom-4 right-7 w-0.5 bg-slate-200"></div>
 
-        <div class="relative p-6 rounded-2xl bg-brand-bg border border-slate-200/80">
-          <div class="w-9 h-9 rounded-xl bg-brand-slate text-white font-bold text-sm flex items-center justify-center mb-4">03</div>
-          <h3 class="font-bold text-brand-slate mb-2">التصفح والحجز</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">يبحث المشتري عن العروض المناسبة ويحجز الكمية المطلوبة بعد الاطلاع على كامل التفاصيل.</p>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6 relative">
+          <!-- المرحلة 1 -->
+          <div class="flex lg:flex-col items-start lg:items-center gap-5 lg:gap-0 lg:text-center relative">
+            <div class="relative z-10 w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-brand-slate text-white flex items-center justify-center shrink-0 shadow-md ring-4 ring-white">
+              <span class="font-bold text-base lg:text-lg">01</span>
+              <span class="absolute -bottom-1.5 -left-1.5 w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+            </div>
+            <div class="lg:mt-6 bg-brand-bg border border-slate-200/80 rounded-2xl p-5 w-full">
+              <h3 class="font-bold text-brand-slate text-sm sm:text-base mb-1.5">إنشاء الحساب وتحديد الهوية</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">اختر نوع حسابك (مشتري B2C أو تاجر B2B) مع تحديد الولاية والبلدية بدقة.</p>
+            </div>
+          </div>
 
-        <div class="relative p-6 rounded-2xl bg-brand-bg border border-slate-200/80">
-          <div class="w-9 h-9 rounded-xl bg-brand-green text-white font-bold text-sm flex items-center justify-center mb-4">04</div>
-          <h3 class="font-bold text-brand-slate mb-2">الاستلام أو التسليم</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">تتم عملية الاستلام أو التسليم وفق شروط المنتج لتصريف المخزون وتقليل الهدر.</p>
+          <!-- المرحلة 2 -->
+          <div class="flex lg:flex-col items-start lg:items-center gap-5 lg:gap-0 lg:text-center relative">
+            <div class="relative z-10 w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-brand-slate text-white flex items-center justify-center shrink-0 shadow-md ring-4 ring-white">
+              <span class="font-bold text-base lg:text-lg">02</span>
+              <span class="absolute -bottom-1.5 -left-1.5 w-6 h-6 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </span>
+            </div>
+            <div class="lg:mt-6 bg-brand-bg border border-slate-200/80 rounded-2xl p-5 w-full">
+              <h3 class="font-bold text-brand-slate text-sm sm:text-base mb-1.5">إضافة المنتجات وتحديد الصلاحية</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">إدخال الكميات، السعر المخفض، وتاريخ الصلاحية أو ربط المخزون للتاجر.</p>
+            </div>
+          </div>
+
+          <!-- المرحلة 3 -->
+          <div class="flex lg:flex-col items-start lg:items-center gap-5 lg:gap-0 lg:text-center relative">
+            <div class="relative z-10 w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-brand-slate text-white flex items-center justify-center shrink-0 shadow-md ring-4 ring-white">
+              <span class="font-bold text-base lg:text-lg">03</span>
+              <span class="absolute -bottom-1.5 -left-1.5 w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+            <div class="lg:mt-6 bg-brand-bg border border-slate-200/80 rounded-2xl p-5 w-full">
+              <h3 class="font-bold text-brand-slate text-sm sm:text-base mb-1.5">تصفح العروض والحجز الفوري</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">مقارنة الأسعار وتاريخ الصلاحية بوضوح ثم حجز الكمية المطلوبة مباشرة.</p>
+            </div>
+          </div>
+
+          <!-- المرحلة 4 -->
+          <div class="flex lg:flex-col items-start lg:items-center gap-5 lg:gap-0 lg:text-center relative">
+            <div class="relative z-10 w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-brand-green text-white flex items-center justify-center shrink-0 shadow-md ring-4 ring-white">
+              <span class="font-bold text-base lg:text-lg">04</span>
+              <span class="absolute -bottom-1.5 -left-1.5 w-6 h-6 rounded-full bg-brand-slate text-white flex items-center justify-center shadow-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+            </div>
+            <div class="lg:mt-6 bg-brand-bg border border-slate-200/80 rounded-2xl p-5 w-full">
+              <h3 class="font-bold text-brand-slate text-sm sm:text-base mb-1.5">الاستلام أو التسليم</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">تتم عملية الاستلام أو التسليم وفق شروط المنتج لتصريف المخزون وتقليل الهدر.</p>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- بطاقة القاعدة الأساسية -->
-      <div class="mt-10 rounded-2xl border border-brand-orange/30 bg-brand-orange/5 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <div class="w-10 h-10 rounded-xl bg-brand-orange text-white flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div>
-          <h4 class="font-bold text-brand-slate text-sm sm:text-base">قاعدة أساسية في المنصة</h4>
-          <p class="text-sm text-slate-700 mt-0.5">يُمنع منعاً باتاً عرض أو بيع أي منتج منتهي الصلاحية على منصة SahlaDeal. يتم التحقق من التواريخ تلقائياً قبل النشر.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. قسم الفئات والأثر (موجز وأنيق) ==================== -->
-  <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <div id="impact" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-brand-green">فئات متعددة</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-brand-slate mt-2 mb-4">منصة قابلة للتوسع حسب قطاع عملك</h2>
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-          لا تقتصر SahlaDeal على الغذاء فقط؛ بل يمكن للتاجر اختيار فئة منتجاته بدقة عند إنشاء الحساب لضمان تنظيم العروض وفق شروط الحفظ.
-        </p>
-        <div class="flex flex-wrap gap-2.5">
-          <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">مواد غذائية</span>
-          <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">صيدلة وشبه صيدلة</span>
-          <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">مواد التنظيف والعناية</span>
-          <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">مشروبات وعصائر</span>
-          <span class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-slate-700">مستحضرات تجميل</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
-          <p class="text-2xl sm:text-3xl font-bold text-brand-green">اقتصادياً</p>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2">تحرير السيولة المجمدة في المخزون وتسريع دوران السلع للتجار.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
-          <p class="text-2xl sm:text-3xl font-bold text-brand-orange">بيئياً</p>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2">تقليل الهدر وتوجيه المنتجات الصالحة للاستعمال إلى مستحقيها.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 6. التذييل (Minimalist Footer) ==================== -->
-  <footer class="bg-white border-t border-slate-200/80 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-      <div class="flex items-center gap-2 font-semibold text-brand-slate">
-        <span>Sahla<span class="text-brand-green">Deal</span></span>
-        <span class="text-slate-300">|</span>
-        <span class="font-normal text-slate-500 text-xs">© 2026 جميع الحقوق محفوظة</span>
-      </div>
-      <div class="flex items-center gap-6 text-xs sm:text-sm">
-        <a href="#about" class="hover:text-brand-slate transition-colors">عن المنصة</a>
-        <a href="#how-it-works" class="hover:text-brand-slate transition-colors">كيف تعمل</a>
-        <button type="button" onclick="openAuthModal('login')" class="hover:text-brand-slate transition-colors">تسجيل الدخول</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== 7. نافذة تسجيل الدخول / إنشاء حساب (Auth Modal) ==================== -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-slate/40 backdrop-blur-sm">
-    <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
-
-      <!-- رأس النافذة + أزرار التبويب -->
-      <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100">
-          <button
-            id="tab-login"
-            type="button"
-            onclick="switchAuthTab('login')"
-            class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all"
-          >
-            تسجيل الدخول
-          </button>
-          <button
-            id="tab-signup"
-            type="button"
-            onclick="switchAuthTab('signup')"
-            class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all"
-          >
-            إنشاء حساب
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onclick="closeAuthModal()"
-          aria-label="إغلاق"
-          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-slate hover:bg-slate-100 transition-colors"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-
-      <!-- محتوى النافذة (قابل للتمرير عند الحاجة) -->
-      <div class="p-6 overflow-y-auto">
-
-        <!-- نموذج 1: تسجيل الدخول -->
-        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">رقم الهاتف أو البريد الإلكتروني</label>
-            <input type="text" id="login-identifier" required placeholder="مثال: 0550123456 أو user@email.com"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm transition-all" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">كلمة المرور</label>
-            <input type="password" id="login-password" required placeholder="••••••••"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm transition-all" />
-          </div>
-          <button type="submit"
-            class="w-full py-3 rounded-xl bg-brand-green hover:bg-brand-green-dark text-white font-semibold text-sm shadow-sm transition-all mt-2">
-            دخول إلى الحساب
-          </button>
-        </form>
-
-        <!-- نموذج 2: إنشاء حساب (خطوتان: اختيار النوع ثم البيانات) -->
-        <form id="form-signup" onsubmit="handleSignup(event)" class="space-y-5 hidden">
-
-          <!-- الخطوة 1: اختيار نوع الحساب -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-2">1. اختر نوع حسابك</label>
-            <div class="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                id="role-btn-b2c"
-                onclick="selectSignupRole('B2C')"
-                class="p-3.5 rounded-2xl border-2 text-right transition-all"
-              >
-                <div class="font-bold text-sm text-brand-slate">مشتري (B2C)</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">للأفراد والعائلات</div>
-              </button>
-
-              <button
-                type="button"
-                id="role-btn-b2b"
-                onclick="selectSignupRole('B2B')"
-                class="p-3.5 rounded-2xl border-2 text-right transition-all"
-              >
-                <div class="font-bold text-sm text-brand-slate">تاجر / مهني (B2B)</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">للمحلات والمؤسسات</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- الخطوة 2: حقول B2C -->
-          <div id="fields-b2c" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">الاسم الكامل</label>
-              <input type="text" id="b2c-name" placeholder="أدخل اسمك الكامل"
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm" />
-            </div>
-          </div>
-
-          <!-- الخطوة 2: حقول B2B (مع اختيار أنواع المنتجات) -->
-          <div id="fields-b2b" class="space-y-4 hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">اسم المسؤول</label>
-                <input type="text" id="b2b-manager" placeholder="اسم المسؤول"
-                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1.5">اسم المتجر / المؤسسة</label>
-                <input type="text" id="b2b-store" placeholder="اسم النشاط التجاري"
-                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm" />
-              </div>
-            </div>
-
-            <!-- اختيار أنواع المنتجات (Multi-select Pill Chips) -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-2">
-                أنواع المنتجات التي تتعامل بها <span class="text-brand-orange">*</span>
-                <span class="font-normal text-slate-400">(يمكنك اختيار أكثر من نوع)</span>
-              </label>
-              <div class="flex flex-wrap gap-2">
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="مواد غذائية" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">مواد غذائية</span>
-                </label>
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="صيدلة وشبه صيدلة" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">صيدلة وشبه صيدلة</span>
-                </label>
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="مواد التنظيف والعناية" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">مواد التنظيف والعناية</span>
-                </label>
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="مشروبات وعصائر" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">مشروبات وعصائر</span>
-                </label>
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="مستحضرات تجميل" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">مستحضرات تجميل</span>
-                </label>
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="منتجات الأطفال" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">منتجات الأطفال</span>
-                </label>
-                <label class="category-chip cursor-pointer">
-                  <input type="checkbox" name="b2b_categories" value="أجهزة ومستلزمات أخرى" class="sr-only" />
-                  <span class="inline-block px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-brand-green transition-all">أجهزة ومستلزمات أخرى</span>
-                </label>
-              </div>
-              <p id="b2b-cat-error" class="hidden text-xs text-red-500 mt-1.5">يرجى اختيار نوع واحد من المنتجات على الأقل.</p>
-            </div>
-          </div>
-
-          <!-- حقول مشتركة -->
+      <div class="mt-12 rounded-2xl border border-brand-orange/30 bg-brand-orange/5 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+<!-- ... existing code ... -->
+          <!-- حقول مشتركة: الولاية والبلدية (إلزامي لـ B2C و B2B) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">الهاتف أو البريد الإلكتروني</label>
-              <input type="text" id="signup-contact" required placeholder="0550... / email"
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">الولاية <span class="text-brand-orange">*</span></label>
+              <select
+                id="signup-wilaya"
+                required
+                onchange="handleWilayaChange()"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm"
+              >
+                <option value="">اختر الولاية...</option>
+              </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">كلمة المرور</label>
-              <input type="password" id="signup-password" required placeholder="••••••••"
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">البلدية <span class="text-brand-orange">*</span></label>
+              <select
+                id="signup-commune"
+                required
+                disabled
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/15 outline-none text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <option value="">اختر الولاية أولاً...</option>
+              </select>
             </div>
           </div>
 
-          <button type="submit"
-            class="w-full py-3 rounded-xl bg-brand-green hover:bg-brand-green-dark text-white font-semibold text-sm shadow-sm transition-all">
-            إنشاء الحساب
-          </button>
-        </form>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== 8. تنبيه أنيق (Toast Notification) ==================== -->
-  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden w-[92%] max-w-md">
-    <div id="toast-box" class="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-brand-slate text-white shadow-2xl border border-slate-700/60 animate-fade-up">
-      <div class="flex items-center gap-2.5 text-sm">
-        <span id="toast-icon" class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
-        <span id="toast-message"></span>
-      </div>
-      <button id="toast-action-btn" type="button" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-brand-green hover:bg-brand-green-dark text-white text-xs font-semibold transition-colors">
-        تسجيل الدخول
-      </button>
-    </div>
-  </div>
-
+          <!-- حقول مشتركة: الهاتف/البريد وكلمة المرور -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- ... existing code ... -->
   <!-- ==================== 9. المنطق البرمجي (JavaScript) ==================== -->
   <script>
     const STORAGE_KEY = 'sahladeal_user';
     let currentRole = 'B2C';
     let toastTimer = null;
 
-    // جلب بيانات المستخدم المسجل من localStorage
-    function getStoredUser() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+    // بيانات الولايات والبلديات الجزائرية (مجموعة مرتبة وشائعة)
+    const ALGERIA_LOCATIONS = {
+      "الجزائر": ["الجزائر الوسطى", "باب الزوار", "بئر مراد رايس", "حيدرة", "الشراقة", "الدار البيضاء", "الحراش", "القبة"],
+      "وهران": ["وهران", "بئر الجير", "السانية", "أرزيو", "عين الترك", "قديل"],
+      "قسنطينة": ["قسنطينة", "الخروب", "حامة بوزيان", "علي منجلي", "ديدوش مراد"],
+      "سطيف": ["سطيف", "العلمة", "عين ولمان", "بوقاعة", "عين أرنات"],
+      "عنابة": ["عنابة", "البوني", "الحجار", "برحال", "سرايدي"],
+      "بشار": ["بشار", "القنادسة", "العبادلة", "تاغيت", "لحمر", "بني ونيف"],
+      "البليدة": ["البليدة", "بوفاريك", "أولاد يعيش", "موزاية", "الأربعاء"],
+      "تيزي وزو": ["تيزي وزو", "عزازقة", "ذراع بن خدة", "الأربعاء ناث إيراثن"],
+      "بجاية": ["بجاية", "أقبو", "أميزور", "القصر", "تازملت"],
+      "باتنة": ["باتنة", "بريكة", "عين التوتة", "أريس", "مروانة"],
+      "تلمسان": ["تلمسان", "مغنية", "منصورة", "شتوان", "الغزوات"],
+      "ورقلة": ["ورقلة", "حاسي مسعود", "تقرت", "انقوسة", "الرويسات"],
+      "أدرار": ["أدرار", "رقان", "أولف", "تسابيت", "زاوية كنتة"],
+      "غرداية": ["غرداية", "متليلي", "الضاية بن ضحوة", "بونورة", "العطف"],
+      "سكيكدة": ["سكيكدة", "القل", "عزابة", "الحروش", "تمالوس"],
+      "جيجل": ["جيجل", "الطاهير", "الميلية", "العوانة", "الشقفة"],
+      "بومرداس": ["بومرداس", "بودواو", "خميس الخشنة", "دلس", "برج منايل"],
+      "تيبازة": ["تيبازة", "القليعة", "شرشال", "حجوط", "بوسماعيل"]
+    };
+
+    // تعبئة قائمة الولايات عند تحميل الصفحة
+    function populateWilayas() {
+      const wilayaSelect = document.getElementById('signup-wilaya');
+      if (!wilayaSelect) return;
+      Object.keys(ALGERIA_LOCATIONS).forEach(wilaya => {
+        const opt = document.createElement('option');
+        opt.value = wilaya;
+        opt.textContent = wilaya;
+        wilayaSelect.appendChild(opt);
+      });
     }
 
-    // تحديث شريط التنقل حسب حالة تسجيل الدخول
-    function renderNavbarAuth() {
-      const area = document.getElementById('nav-auth-area');
-      const user = getStoredUser();
+    // تحديث قائمة البلديات تلقائياً عند اختيار الولاية
+    function handleWilayaChange() {
+      const wilaya = document.getElementById('signup-wilaya').value;
+      const communeSelect = document.getElementById('signup-commune');
+      communeSelect.innerHTML = '';
 
-      if (user) {
-        const badgeColor = user.role === 'B2B' ? 'bg-brand-green/10 text-brand-green-dark' : 'bg-brand-orange/10 text-brand-orange-dark';
-        area.innerHTML = `
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200/80">
-            <span class="text-xs font-semibold text-brand-slate max-w-[120px] truncate">${user.name}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${user.role}</span>
-          </div>
-          <button
-            type="button"
-            onclick="handleLogout()"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 transition-colors"
-          >
-            خروج
-          </button>
-        `;
-      } else {
-        area.innerHTML = `
-          <button
-            type="button"
-            onclick="openAuthModal('login')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:text-brand-slate hover:bg-slate-100 transition-colors"
-          >
-            تسجيل الدخول
-          </button>
-          <button
-            type="button"
-            onclick="openAuthModal('signup')"
-            class="px-4 py-2 rounded-xl bg-brand-green hover:bg-brand-green-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
-          >
-            إنشاء حساب
-          </button>
-        `;
-      }
-    }
-
-    // منطق زر "انتقل للخدمات"
-    function goToServices() {
-      const user = getStoredUser();
-      if (!user) {
-        showToast('يجب تسجيل الدخول أولاً', true);
+      if (!wilaya || !ALGERIA_LOCATIONS[wilaya]) {
+        communeSelect.disabled = true;
+        communeSelect.innerHTML = '<option value="">اختر الولاية أولاً...</option>';
         return;
       }
-      // الانتقال إلى صفحة الخدمات بعد التأكد من تسجيل الدخول
-      window.location.href = 'services.html';
+
+      communeSelect.disabled = false;
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = 'اختر البلدية...';
+      communeSelect.appendChild(defaultOpt);
+
+      ALGERIA_LOCATIONS[wilaya].forEach(commune => {
+        const opt = document.createElement('option');
+        opt.value = commune;
+        opt.textContent = commune;
+        communeSelect.appendChild(opt);
+      });
     }
 
-    // إظهار تنبيه أنيق (Toast)
-    function showToast(message, showLoginAction = false, type = 'warning') {
-      const container = document.getElementById('toast-container');
-      const msgEl = document.getElementById('toast-message');
-      const iconEl = document.getElementById('toast-icon');
-      const actionBtn = document.getElementById('toast-action-btn');
-
-      msgEl.textContent = message;
-      iconEl.className = `w-2.5 h-2.5 rounded-full shrink-0 ${type === 'success' ? 'bg-brand-green' : 'bg-brand-orange'}`;
-
-      if (showLoginAction) {
-        actionBtn.classList.remove('hidden');
-        actionBtn.onclick = () => {
-          hideToast();
-          openAuthModal('login');
-        };
-      } else {
-        actionBtn.classList.add('hidden');
-      }
-
-      container.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 4500);
+    // تفعيل الإطار الملون لبطاقات B2B و B2C عند النقر/اللمس في الهاتف
+    function activateAudienceCard(clickedCard) {
+      document.querySelectorAll('.audience-card').forEach(card => {
+        if (card !== clickedCard) card.classList.remove('is-active');
+      });
+      clickedCard.classList.toggle('is-active');
     }
 
-    function hideToast() {
-      document.getElementById('toast-container').classList.add('hidden');
-    }
-
-    // فتح وإغلاق نافذة المصادقة
-    function openAuthModal(tab = 'login') {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      switchAuthTab(tab);
-    }
-
-    function closeAuthModal() {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // التبديل بين تبويب تسجيل الدخول وإنشاء الحساب
-    function switchAuthTab(tab) {
-      const tabLogin = document.getElementById('tab-login');
-      const tabSignup = document.getElementById('tab-signup');
-      const formLogin = document.getElementById('form-login');
-      const formSignup = document.getElementById('form-signup');
-
-      if (tab === 'login') {
-        tabLogin.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-slate shadow-sm transition-all';
-        tabSignup.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-500 hover:text-brand-slate transition-all';
-        formLogin.classList.remove('hidden');
-        formSignup.classList.add('hidden');
-      } else {
-        tabSignup.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-brand-slate shadow-sm transition-all';
-        tabLogin.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-500 hover:text-brand-slate transition-all';
-        formSignup.classList.remove('hidden');
-        formLogin.classList.add('hidden');
-        selectSignupRole(currentRole);
-      }
-    }
-
-    // اختيار نوع الحساب عند التسجيل (B2C أو B2B)
-    function selectSignupRole(role) {
-      currentRole = role;
-      const btnB2C = document.getElementById('role-btn-b2c');
-      const btnB2B = document.getElementById('role-btn-b2b');
-      const fieldsB2C = document.getElementById('fields-b2c');
-      const fieldsB2B = document.getElementById('fields-b2b');
-      const catError = document.getElementById('b2b-cat-error');
-
-      catError.classList.add('hidden');
-
-      if (role === 'B2C') {
-        btnB2C.className = 'p-3.5 rounded-2xl border-2 border-brand-orange bg-brand-orange/5 text-right transition-all';
-        btnB2B.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-right transition-all';
-        fieldsB2C.classList.remove('hidden');
-        fieldsB2B.classList.add('hidden');
-      } else {
-        btnB2B.className = 'p-3.5 rounded-2xl border-2 border-brand-green bg-brand-green/5 text-right transition-all';
-        btnB2C.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-right transition-all';
-        fieldsB2B.classList.remove('hidden');
-        fieldsB2C.classList.add('hidden');
-      }
-    }
-
-    // محاكاة تسجيل الدخول
-    function handleLogin(event) {
-      event.preventDefault();
-      const identifier = document.getElementById('login-identifier').value.trim();
-      const existing = getStoredUser();
-
-      const user = existing && existing.contact === identifier
-        ? existing
-        : { name: identifier.split('@')[0] || 'مستخدم SahlaDeal', contact: identifier, role: 'B2C', categories: [] };
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-      renderNavbarAuth();
-      closeAuthModal();
-      showToast('تم تسجيل الدخول بنجاح! يمكنك الآن الانتقال إلى الخدمات.', false, 'success');
-    }
-
+    // جلب بيانات المستخدم المسجل من localStorage
+    function getStoredUser() {
+<!-- ... existing code ... -->
     // محاكاة إنشاء الحساب
     function handleSignup(event) {
       event.preventDefault();
       const contact = document.getElementById('signup-contact').value.trim();
+      const wilaya = document.getElementById('signup-wilaya').value;
+      const commune = document.getElementById('signup-commune').value;
       let name = '';
       let storeName = '';
       let selectedCategories = [];
@@ -763,6 +414,8 @@
         name,
         storeName,
         contact,
+        wilaya,
+        commune,
         role: currentRole,
         categories: selectedCategories,
       };
@@ -772,21 +425,10 @@
       closeAuthModal();
       showToast('تم إنشاء الحساب بنجاح! اضغط على "انتقل للخدمات" للمتابعة.', false, 'success');
     }
-
-    // تسجيل الخروج
-    function handleLogout() {
-      localStorage.removeItem(STORAGE_KEY);
-      renderNavbarAuth();
-      showToast('تم تسجيل الخروج.', false, 'warning');
-    }
-
-    // إغلاق النافذة عند النقر على الخلفية الداكنة
-    document.getElementById('auth-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'auth-modal') closeAuthModal();
-    });
-
+<!-- ... existing code ... -->
     // تهيئة الواجهة عند التحميل
     window.addEventListener('DOMContentLoaded', () => {
+      populateWilayas();
       renderNavbarAuth();
     });
   </script>
